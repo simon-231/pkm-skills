@@ -87,4 +87,4 @@ Hier ist mein Rohinput:
 
 ## Kompatibilität zum bisherigen Prompt
 
-Dieser Skill ersetzt den expliziten Aufruf des Prompts `i-need-slides`; er wird nicht automatisch vom Modell geladen. Das bisherige Prompt-Feld `agent: Quick HTML Slide Generator` wird von Skills nicht unterstützt und bewirkt hier keinen Agent-Wechsel. Für dessen zusätzliche Vorgaben den Agenten „Quick HTML Slide Generator“ ausdrücklich auswählen; seine Definition liegt unter [quick-html-slide-generator.agent.md](../../agents/quick-html-slide-generator.agent.md).
+Dieser Skill ersetzt den expliziten Aufruf des Prompts `i-need-slides`; er wird nicht automatisch vom Modell geladen. Das bisherige Prompt-Feld `agent: Quick HTML Slide Generator` wird von Skills nicht unterstützt und bewirkt hier keinen Agent-Wechsel. Die Vorgaben dieses Skills genügen; ein eigener Agent ist nicht nötig.

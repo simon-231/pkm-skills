@@ -58,7 +58,7 @@ Gehe bei der Auswahl der Fragen systematisch diese Kategorien durch, damit nicht
 
 ## Entscheidungen mitführen
 
-Sobald eine Entscheidung oder ein Begriff feststeht, halte sie in einer laufenden Liste **Entscheidungen** fest (eine Zeile je Entscheidung, mit Begründung) und zeige sie zu Beginn jeder weiteren Runde kurz. Die Liste steht im Chat; in eine Datei schreibst du sie nur auf Wunsch (Zwischenstände nach `tmp/`, Ergebnisse auf Bestellung nach `PKM/5 📤 KI-Outputs/`).
+Sobald eine Entscheidung oder ein Begriff feststeht, halte sie in einer laufenden Liste **Entscheidungen** fest (eine Zeile je Entscheidung, mit Begründung) und zeige sie zu Beginn jeder weiteren Runde kurz. Die Liste steht im Chat; in eine Datei schreibst du sie nur auf Wunsch (Zwischenstände nach `tmp/` im Code-Workspace außerhalb des Vaults, Ergebnisse auf Bestellung an den Ort, den die `AGENTS.md` des Vaults für KI-Ausarbeitungen vorsieht).
 
 ## Abschluss (Exit-Kriterium)
 
