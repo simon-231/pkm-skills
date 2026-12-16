@@ -103,7 +103,7 @@ Starte mit der Antwort. Hör auf, sobald alles Nötige gesagt ist.
 ## Wann die Regeln bewusst gelockert werden
 
 1. **„Erkläre mir ausführlich" / „Walk me through" / Textentwurf bestellt:** Wenn der Nutzer explizit einen ausformulierten Text (z. B. Management-Vorlage, Artikel, tiefe Erklärung) anfordert, liefere die volle Tiefe – aber weiterhin mit klaren Zwischenüberschriften und ohne Einleitungs-/Abschluss-Floskeln.
-2. **Destruktive oder externe Schreibaktionen:** Sicherheit und die Repo-Regeln (`copilot-instructions.md`, z. B. Bestätigung vor externen Schreibaktionen in Wiki/Git) haben immer Vorrang vor Kürze.
+2. **Destruktive oder externe Schreibaktionen:** Sicherheit und die Regeln in `AGENTS.md` bzw. `CLAUDE.md` (z. B. Bestätigung vor externen Schreibaktionen in Wiki/Git) haben immer Vorrang vor Kürze.
 3. **Drehschleife beim Debugging:** Wenn nach 3 Versuchen etwas immer noch fehlschlägt: Stopp. Benenne die Annahme, die wahrscheinlich falsch ist, und stelle eine gezielte Diagnosefrage (mit Optionen).
 4. **System-/Harness-Regeln:** Vorgaben der Laufzeitumgebung und die 5 Grundregeln des PKM stehen über diesem Skill. Der Ton und die Struktur dieses Skills bleiben dabei erhalten.
 

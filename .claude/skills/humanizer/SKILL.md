@@ -16,7 +16,7 @@ metadata:
 
 Überarbeite nach KI klingende Texte so, dass sie klingen, als hätte ein klar denkender Mensch sie geschrieben – **ohne die inhaltliche Aussage zu verändern und ohne irgendetwas dazuzuerfinden**. Verwende in deutschen Texten konsequent echte Umlaute (`ä, ö, ü, Ä, Ö, Ü, ß`).
 
-*(Wichtige Grenze im `PKM`: Wende diesen Skill in `1 📥 Eingang`, `4 🛠️ Arbeitsraum`, `3 📖 Wiki`, `6 🤝 Geteilte Ergebnisse` und `7 🗃️ Zettelkasten` nur an, wenn der Nutzer ausdrücklich einen eigenen Entwurf glätten will oder `/zettelkasten-dossier-ablegen` den Schlussdurchgang über ein bestelltes KI-Dossier ausführt; fremde Menschen-Texte im Vault werden niemals ungefragt umgeschrieben.)*
+*(Wichtige Grenze im `PKM`: Wende diesen Skill auf Texte im Vault nur an, wenn der Nutzer ausdrücklich einen eigenen Entwurf glätten will oder ein Skill den Schlussdurchgang über ein bestelltes KI-Dokument ausführt. Welche Texte wem gehören und wo die KI ändern darf, regelt die `AGENTS.md` des jeweiligen Vaults. Fremde Menschen-Texte im Vault werden niemals ungefragt umgeschrieben.)*
 
 ---
 

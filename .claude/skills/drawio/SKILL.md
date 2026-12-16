@@ -36,7 +36,7 @@ Du verlierst Auto-Layout, Kollisionsauflösung und die `THEME`-Palette, kannst a
 5. Möchte die Nutzerin oder der Nutzer eine Vorschau oder einen Export, nutze `render_drawio.py`.
 6. Nenne den Dateipfad und fasse kurz zusammen, was das Diagramm zeigt.
 
-**Ablageorte:** Zwischenstände nach `tmp/`. Ein bestelltes Ergebnis gehört nach `PKM/5 📤 KI-Outputs/` in den Ordner der bestellenden Person (siehe `copilot-instructions.md`); im Vault sonst nichts anlegen.
+**Ablageorte:** Zwischenstände nach `tmp/`. Ein bestelltes Ergebnis gehört an den Ort, den die `AGENTS.md` des Vaults für KI-Ausarbeitungen vorsieht; im Vault sonst nichts anlegen.
 
 ## Standardverhalten
 
