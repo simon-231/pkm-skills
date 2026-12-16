@@ -10,7 +10,7 @@ from brain_grundlagen import (
     VERARBEITET_FELD, VORSCHLAG_STATUS, WIKILINK, WIKI_ORDNER, ZETTELKASTEN_ORDNER, ablehnen, annehmen,
     anzahl_vorschlaege, ist_archivpfad, lies, links, links_mit_anker, ohne_code, versteckt, zone,
 )
-from brain_konfig import ist_geschuetzter_ordner, ist_geschuetzter_typ
+from brain_konfig import ist_geschuetzter_ordner, ist_geschuetzter_typ, wiki_als_vorschlag
 from brain_seiten import (
     FRONTMATTER, LISTENZEILE, belegte_neuergaenzung, dateien_in_bereichen, direkte_ergaenzung_verstoss,
     fehlende_pflichtmetadaten, frontmatter_bloecke, inhaltsbloecke, ist_externe_quelle, koerper,
@@ -110,9 +110,10 @@ def _kommentar_verstoss(alt_a, alte_zeilen, neue_zeilen):
     return None
 
 
-def arbeitsraum_verstoesse(alt, neu, vault, rel):
+def arbeitsraum_verstoesse(alt, neu, vault, rel, bereich="Im Arbeitsraum (4 🛠️ Arbeitsraum)"):
     """Prüfregel im Arbeitsraum (`4 🛠️ Arbeitsraum/`): 100 % CriticMarkup-Ordnerschutz für bestehende Team-Seiten;
-    unbestätigte KI-Entwürfe (`seitenstatus: vorschlag`) darf die KI direkt weiterbearbeiten."""
+    unbestätigte KI-Entwürfe (`seitenstatus: vorschlag`) darf die KI direkt weiterbearbeiten.
+    Gilt mit `wiki_modus: vorschlag` in brain.json genauso im Wiki."""
     if not alt:
         return _neue_seite_basis_verstoesse(neu)
     alt_a, neu_a = ablehnen(alt), ablehnen(neu)
@@ -128,7 +129,7 @@ def arbeitsraum_verstoesse(alt, neu, vault, rel):
         return meldungen
     if koerper(alt_a) != koerper(neu_a):
         meldungen.append(
-            "Im Arbeitsraum (4 🛠️ Arbeitsraum) darf bestehender Inhalt weder direkt geändert noch direkt ergänzt werden – "
+            f"{bereich} darf bestehender Inhalt weder direkt geändert noch direkt ergänzt werden – "
             "nur als CriticMarkup-Vorschlag erlaubt." + _kritik_ausserhalb_hinweis(alt, neu)
         )
     return meldungen
@@ -141,6 +142,12 @@ def teamwissen_verstoesse(alt, neu, vault, rel):
     if rel.startswith(ARBEITSRAUM_ORDNER):
         return arbeitsraum_verstoesse(alt, neu, vault, rel)
     im_wiki = rel.startswith(WIKI_ORDNER)
+    if im_wiki and wiki_als_vorschlag(vault):
+        meldungen = arbeitsraum_verstoesse(alt, neu, vault, rel, bereich="Im Wiki (3 📖 Wiki, wiki_modus: vorschlag)")
+        bloecke = inhaltsbloecke(koerper(neu).splitlines())
+        if not alt and bloecke and not belegte_neuergaenzung(vault, rel, "\n".join(block[2] for block in bloecke)):
+            meldungen.append("Neue Wiki-Seite braucht mindestens einen Quellenbeleg (`[[Quelle|↗]]`) auf ein Original im Eingang oder Import.")
+        return meldungen
     if not alt:
         meldungen = _neue_seite_basis_verstoesse(neu, im_wiki=im_wiki)
         if im_wiki and anzahl_vorschlaege(koerper(neu)) > 0:

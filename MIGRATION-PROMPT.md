@@ -14,7 +14,7 @@ Bitte gehe **schrittweise** vor und verändere in Phase 1 noch **keine einzige D
 3. Erstelle mir einen konkreten, übersichtlichen Migrationsplan mit Vorschlägen zu:
    - **Ziel-Ordnerstruktur (`1`–`5`, `8`, `9`; ohne `6 🤝 Geteilte Ergebnisse` und ohne `7 🗃️ Zettelkasten`)**: Was landet wo, welche Alt-Ordner werden zusammengeführt oder ins `8 📂 Archiv` verschoben?
    - **Passende Wiki-Rubriken unter `3 📖 Wiki/`**: Leite sie aus meinem echten Bestand ab (Ausgangsbasis: `💡 Konzepte & Methoden`, `🛠️ How-tos & Werkzeuge`, `👥 Akteure`, `💎 Fundstücke`, `🌱 Ideen`, `📎 Sonstiges` plus 1–2 zu meinem privaten Bestand passende Rubriken).
-   - **Privatsphäre & Schutzzonen in `brain.json`**: Welche Ordner sollen in `geschuetzte_ordner` (z. B. Finanzen, Gesundheit, Verträge, Privates) und wie sollen bestehende Journals auf `type: journal` geschützt werden?
+   - **Privatsphäre & Schutzzonen in `brain.json`**: Welche Ordner sollen in `geschuetzte_ordner` (z. B. Finanzen, Gesundheit, Verträge, Privates) und wie sollen bestehende Journals auf `type: journal` geschützt werden? Markiert der Vault Privates per Zeichen im Namen (z. B. `🔒`), kommt dieses Zeichen in `geschuetzte_marker`. Schreibt der Nutzer im Wiki selbst und will KI-Änderungen dort nur als Vorschlag, gilt `"wiki_modus": "vorschlag"`.
    - **Alte Skills & alte `AGENTS.md`**: Was davon ist veraltet und kann weg, und gibt es eigene private Workflows/Skills, die wir behalten oder übernehmen sollten?
    - **Alte Eingangs-/Tagesnotizen**: Welche Altquellen markieren wir als bereits erledigt (`verarbeitet_hash`), und welche jüngeren Notizen bleiben bewusst offen für den ersten Testlauf?
 
