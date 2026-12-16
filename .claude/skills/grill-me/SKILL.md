@@ -42,7 +42,7 @@ Arbeite den Entscheidungsbaum in **Runden** ab:
 
 ## Fakten suchen vs. Entscheidungen erfragen
 
-- **Fakten ermitteln ist dein Job, niemals der des Nutzers:** Wenn eine Frontier-Frage von einer Tatsache abhängt, die bereits im Repository, im `PKM` oder in den Tools steht, schlage sie selbst nach (bzw. nutze einen Subagenten mit frischem Kontextfenster). Frage den Nutzer niemals nach Dingen, die du selbst im Bestand nachsehen kannst (beachte dabei die Schutzregeln aus `AGENTS.md`: kein Lesen von `8 📂 Archiv/`).
+- **Fakten ermitteln ist dein Job, niemals der des Nutzers:** Wenn eine Frontier-Frage von einer Tatsache abhängt, die bereits im Repository, im `PKM` oder in den Tools steht, schlage sie selbst nach (bzw. nutze einen Subagenten mit frischem Kontextfenster). Frage den Nutzer niemals nach Dingen, die du selbst im Bestand nachsehen kannst (beachte dabei die Schutzregeln aus der `AGENTS.md` des Vaults, etwa gesperrte Archiv- und Privatbereiche).
 - **Nicht blockieren:** Wenn eine Recherche im Hintergrund läuft, ist sie eine noch ungeklärte Voraussetzung – halte nur die Fragen zurück, die direkt davon abhängen, und stelle den Rest der Frontier sofort.
 - **Entscheidungen gehören dem Nutzer:** Lege jede echte Richtungs-, Scope- oder Abwägungsfrage offen vor und warte auf die Antwort.
 
@@ -58,7 +58,7 @@ Gehe bei der Auswahl der Fragen systematisch diese Kategorien durch, damit nicht
 
 ## Entscheidungen mitführen
 
-Sobald eine Entscheidung oder ein Begriff feststeht, halte sie in einer laufenden Liste **Entscheidungen** fest (eine Zeile je Entscheidung, mit Begründung) und zeige sie zu Beginn jeder weiteren Runde kurz. Die Liste steht im Chat; in eine Datei schreibst du sie nur auf Wunsch (Zwischenstände nach `tmp/`, Ergebnisse auf Bestellung nach `PKM/5 📤 KI-Outputs/`).
+Sobald eine Entscheidung oder ein Begriff feststeht, halte sie in einer laufenden Liste **Entscheidungen** fest (eine Zeile je Entscheidung, mit Begründung) und zeige sie zu Beginn jeder weiteren Runde kurz. Die Liste steht im Chat; in eine Datei schreibst du sie nur auf Wunsch (Zwischenstände nach `tmp/` im Code-Workspace außerhalb des Vaults, Ergebnisse auf Bestellung an den Ort, den die `AGENTS.md` des Vaults für KI-Ausarbeitungen vorsieht).
 
 ## Abschluss (Exit-Kriterium)
 

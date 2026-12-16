@@ -361,10 +361,7 @@ npm exec --yes --package sharp -- node -e "const sharp=require('sharp'); sharp('
 
 ## Bestätigung bei externen Mutationen
 - Für API/Skill-Aufrufe mit Seiteneffekt (`create`, `write`, `update`, `delete`, `post`, `put`, `patch`, `merge`, `close`, `comment`, `send`) muss **vor Ausführung** `ask_questions` verwendet werden, damit UI-Buttons angezeigt werden.
-- Frageformat: `Soll ich die Aktion <kurzbeschreibung> ausführen: Ja, Nein, Allow always`
-- Optionen als Buttons in `ask_questions`: `Ja`, `Nein`, `Allow always` (Single-Select).
-- `Ja`: Aktion genau einmal ausführen.
-- `Nein`: Aktion nicht ausführen und sauber abbrechen.
-- `Allow always`: Aktion ausführen und die Zustimmung in `.github/copilot-instructions.md` unter `Runtime Preferences` merken (`allow_external_api_mutations_always: true`).
-- Wenn `allow_external_api_mutations_always: true` bereits aktiv ist, kann die Rückfrage für gleichartige externe Mutationen entfallen.
+- Frageformat: `Soll ich die Aktion <kurzbeschreibung> ausführen: Ja oder Nein?`
+- `Ja`: Aktion genau einmal ausführen. `Nein`: Aktion nicht ausführen und sauber abbrechen.
+- Eine Zustimmung gilt nur für diesen einen Aufruf. Der Skill legt keine dauerhafte Freigabe an und schaltet keine Rückfragen ab; dafür gelten allein die Regeln in `AGENTS.md` bzw. `CLAUDE.md`.
 - Read-only-Aufrufe (`search`, `list`, `get`, `fetch`, `read`) sind ausgenommen.
