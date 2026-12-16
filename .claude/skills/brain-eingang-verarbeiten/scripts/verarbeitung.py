@@ -520,6 +520,8 @@ def befehl_erledigt(vault, angaben):
 
 def befehl_check(vault, angabe, als_json, inklusive_insights=False):
     rel = vault_pfad(vault, angabe)
+    if ist_gesperrter_pfad(vault, rel):
+        raise Abbruch(f"Geschützter Pfad (Archiv oder brain.json): {rel}. Wird nicht gelesen.", 2)
     if rel.startswith(INSIGHTS_ORDNER) and not inklusive_insights:
         raise Abbruch(f"KI-Insight außerhalb des Standardumfangs: {rel}. "
                       "Nur im passenden Lauf mit --inklusive-insights prüfen.")

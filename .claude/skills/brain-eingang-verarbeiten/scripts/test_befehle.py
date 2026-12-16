@@ -206,6 +206,18 @@ class DateienVorabUndRuhezeitTests(VaultTest):
         with mock.patch("verarbeitung.importquellen_lesen", return_value=[]):
             self.assertEqual(json.loads(self.cli("vorab", "--json")[1])["aktion"], "KEIN_LAUF_NOETIG")
 
+    def test_verschobene_quelle_im_wiki_vorschlagsmodus_als_criticmarkup(self):
+        self.schreibe("9 ⚙️ System/Verarbeitung/brain.json", json.dumps({"modus": "solo", "wiki_modus": "vorschlag"}))
+        self.schreibe(WIKI, "---\ntype: wiki\nsummary: Max\naliases: []\n---\n# Max\nArbeitet am [[Rechner]] [[2026-10-20|↗]].\n")
+        self.alle_erledigt()
+        umbenannt = "1 📥 Eingang/2026/10/2026-10-20 Team-Checkin.md"
+        (self.vault / DAILY).rename(self.vault / umbenannt)
+        os.utime(self.vault / umbenannt, (1000, 1000))
+        code, nachzug_json, fehler = self.cli("quellen-nachziehen", "--apply", "--json")
+        self.assertEqual(code, 0, fehler)
+        self.assertIn("{~~[[2026-10-20|↗]]~>[[2026-10-20 Team-Checkin|↗]]~~}", self.lies(WIKI))
+        self.assertIn({"seite": WIKI, "modus": "vorschlag"}, json.loads(nachzug_json)["geschrieben"])
+
     def test_entfernte_verlinkte_quelle_weckt_vorab_und_bleibt_ohne_datenverlust_im_fehlerbefund(self):
         self.schreibe(WIKI, "---\ntype: wiki\nsummary: Max\naliases: []\n---\n# Max\nStand laut [[2026-10-20|↗]].\n")
         self.alle_erledigt()

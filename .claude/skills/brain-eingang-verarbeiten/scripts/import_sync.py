@@ -27,7 +27,7 @@ if SCRIPT_DIR not in sys.path:
 
 from verarbeitung import (
     BILD_FORMATE, IMPORTE_ORDNER, IMPORT_RUHEZEIT_MINUTEN, IMPORT_RUHEZEIT_SEKUNDEN,
-    feld_roh, frontmatter_bloecke, ist_frisch_geaendert, ist_vision_offen, koerper, standard_vault,
+    feld_roh, frontmatter_bloecke, ist_frisch_geaendert, ist_vision_offen, koerper, lade_brain_konfig, standard_vault,
 )
 import konvertierung_sandbox as _konvertierung_sandbox  # noqa: F401
 
@@ -37,6 +37,7 @@ SUPPORTED = {".docx", ".eml", ".msg", ".pdf", ".pptx", ".xlsx"} | RASTER_BILD_FO
 IGNORED_EXTENSIONS = {".aspx", ".url"}
 IGNORED_NAMES = {".ds_store"}
 PROTECTED_DIRECTORY = "Kein Download, nur zur Ansicht"
+GESCHUETZTE_MARKER = []  # aus brain.json (`geschuetzte_marker`, z. B. "🔒"), gesetzt je Vault
 EXCLUDED_SUBFOLDER_NAMES = frozenset({"archiv", "00 archiv", "_archiv", "alte konzepte"})
 FORBIDDEN_FILENAME_CHARS = re.compile(r'[\x00-\x1f\\/:*?"<>|#^\[\]]')
 DEFAULT_SOURCE_NAME = "Projekt-Ordner"
@@ -90,6 +91,7 @@ def safe_source_name(source_name):
 def skipped_component(part):
     lowered = part.casefold()
     return (part.startswith(".") or part == PROTECTED_DIRECTORY
+            or any(marker in nfc(part) for marker in GESCHUETZTE_MARKER)
             or lowered == ".env" or lowered.endswith(".env") or lowered.startswith(".env."))
 
 
@@ -632,6 +634,7 @@ def run(source, vault, source_name, apply, excludes, only, list_only=False,
         raise ImportErrorMessage("--ruhezeit darf nicht negativ sein.")
     source = source.expanduser().resolve(strict=True)
     vault = vault.expanduser().resolve(strict=True)
+    GESCHUETZTE_MARKER[:] = lade_brain_konfig(vault)["geschuetzte_marker"]
     source_name = safe_source_name(source_name)
     if not source.is_dir():
         raise ImportErrorMessage(f"Quellordner ist kein Verzeichnis: {source}")
@@ -709,6 +712,7 @@ def has_pending_import_changes(source, vault, source_name, min_age_seconds=IMPOR
         name = safe_source_name(source_name)
     except (OSError, ImportErrorMessage):
         return True
+    GESCHUETZTE_MARKER[:] = lade_brain_konfig(vlt)["geschuetzte_marker"]
     if not src.is_dir() or any(skipped_component(p) for p in src.parts):
         return True
     if src == vlt or src.is_relative_to(vlt) or vlt.is_relative_to(src):

@@ -56,6 +56,11 @@ class BeideBereicheTests(LeererVaultTest):
         offen = {e["pfad"] for e in json.loads(self.cli("scan", "--json")[1])["quellen"]["neu"]}
         self.assertIn(QUELLE, offen)
         self.assertNotIn(eingang, offen)
+        # Kein Beleg aus einer geschützten Datei, kein check auf ihr.
+        neu = "3 📖 Wiki/👥 Akteure/Neu.md"
+        entwurf = self.schreibe("b.txt", "---\nsummary: Neu\naliases: []\n---\n# Neu\nFakt. [[2026-11-11 Arzt 🔒|↗]]\n")
+        self.assertEqual(self.cli("schreiben", neu, "--von", str(entwurf), "--neu")[0], 5)
+        self.assertEqual(self.cli("check", datei)[0], 2)
 
     def test_brain_json_wiki_modus_vorschlag(self):
         import json
@@ -66,6 +71,10 @@ class BeideBereicheTests(LeererVaultTest):
         self.assertEqual(self.cli("schreiben", WIKI, "--von", str(direkt))[0], 5)
         vorschlag = self.schreibe("v.txt", "# Beispiel\nBestehender Text.{++ Neu belegt. [[2026-11-10 Quelle|↗]]++}\n")
         self.assertEqual(self.cli("schreiben", WIKI, "--von", str(vorschlag))[0], 0)
+        unbelegt = self.schreibe("u.txt", "# Beispiel\nBestehender Text.{++ Neu belegt. [[2026-11-10 Quelle|↗]]++}{++\n\nOhne Beleg.++}\n")
+        self.assertEqual(self.cli("schreiben", WIKI, "--von", str(unbelegt))[0], 5)
+        belegt = self.schreibe("b2.txt", "# Beispiel\nBestehender Text.{++ Neu belegt. [[2026-11-10 Quelle|↗]]++}{++\n\nAuch belegt. [[2026-11-10 Quelle|↗]]++}\n")
+        self.assertEqual(self.cli("schreiben", WIKI, "--von", str(belegt))[0], 0)
         # Neue Seite: braucht seitenstatus: vorschlag und einen Beleg.
         neu = "3 📖 Wiki/👥 Akteure/Neu.md"
         ohne_status = self.schreibe("n1.txt", "---\nsummary: Neu\naliases: []\n---\n# Neu\nFakt. [[2026-11-10 Quelle|↗]]\n")

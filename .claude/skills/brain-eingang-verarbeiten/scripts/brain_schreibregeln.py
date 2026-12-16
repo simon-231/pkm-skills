@@ -135,19 +135,27 @@ def arbeitsraum_verstoesse(alt, neu, vault, rel, bereich="Im Arbeitsraum (4 🛠
     return meldungen
 
 
-def teamwissen_verstoesse(alt, neu, vault, rel):
+def teamwissen_verstoesse(alt, neu, vault, rel, _direkt=False):
     """Zwei-Zonen-Regel: Im Arbeitsraum 100 % CriticMarkup-Schutz (außer unbestätigte `vorschlag`-Entwürfe);
     im Wiki (7 Rubriken inkl. `🌱 Ideen/`) 100 % Direkt-Modus ohne CriticMarkup und ohne `seitenstatus`
     (geschützt sind im Wiki allein `> [!kommentar]`-Blöcke; externe Quellen auf Fachseiten nur unter `## 🌐 Externe Impulse`)."""
     if rel.startswith(ARBEITSRAUM_ORDNER):
         return arbeitsraum_verstoesse(alt, neu, vault, rel)
     im_wiki = rel.startswith(WIKI_ORDNER)
-    if im_wiki and wiki_als_vorschlag(vault):
+    if im_wiki and not _direkt and wiki_als_vorschlag(vault):
         meldungen = arbeitsraum_verstoesse(alt, neu, vault, rel, bereich="Im Wiki (3 📖 Wiki, wiki_modus: vorschlag)")
-        bloecke = inhaltsbloecke(koerper(neu).splitlines())
-        if not alt and bloecke and not belegte_neuergaenzung(vault, rel, "\n".join(block[2] for block in bloecke)):
-            meldungen.append("Neue Wiki-Seite braucht mindestens einen Quellenbeleg (`[[Quelle|↗]]`) auf ein Original im Eingang oder Import.")
-        return meldungen
+        if meldungen:
+            return meldungen
+        if not alt:
+            bloecke = inhaltsbloecke(koerper(neu).splitlines())
+            if not bloecke:
+                return meldungen
+            zusammen = "\n".join(block[2] for block in bloecke)
+            if not belegte_neuergaenzung(vault, rel, zusammen):
+                return ["Neue Wiki-Seite braucht mindestens einen Quellenbeleg (`[[Quelle|↗]]`) auf ein Original im Eingang oder Import."]
+            return _wiki_externe_verstoesse(vault, rel, neu, zusammen=zusammen, ist_neu=True)
+        # Vorschläge müssen nach dem Annehmen dieselben Beleg- und Quellenregeln erfüllen wie direkte Ergänzungen.
+        return teamwissen_verstoesse(annehmen(alt), annehmen(neu), vault, rel, _direkt=True)
     if not alt:
         meldungen = _neue_seite_basis_verstoesse(neu, im_wiki=im_wiki)
         if im_wiki and anzahl_vorschlaege(koerper(neu)) > 0:
@@ -212,7 +220,7 @@ def schreibrecht(rel, vault=None, alt_text="", neu_text=""):
     if ist_archivpfad(rel):
         return "das Archiv (8 📂 Archiv) ist gesperrt – nur nach Rückfrage und Bestätigung durch den Nutzer"
     if vault is not None and ist_geschuetzter_ordner(vault, rel):
-        return f"geschützter Ordner laut brain.json ({rel.split('/')[0]}) – nur nach ausdrücklicher Bestätigung durch den Nutzer"
+        return "geschützter Pfad laut brain.json (geschuetzte_ordner/geschuetzte_marker) – nur nach ausdrücklicher Bestätigung durch den Nutzer"
     if vault is not None:
         for text in (alt_text, neu_text):
             if text and ist_geschuetzter_typ(vault, typ(text)):
