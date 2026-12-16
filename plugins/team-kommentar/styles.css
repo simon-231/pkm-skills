@@ -1,0 +1,55 @@
+/* Team-Kommentar: schlankes Callout für menschliche Anmerkungen in Light- und Dark-Mode. */
+.callout[data-callout="kommentar"] {
+    --callout-color: var(--callout-quote);
+    --callout-icon: lucide-message-square;
+    margin: var(--size-4-2) 0;
+    padding: var(--size-2-2) var(--size-4-3);
+    border: none;
+    border-left: 3px solid color-mix(in srgb, var(--interactive-accent) 65%, var(--background-modifier-border));
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+    background-color: color-mix(in srgb, var(--interactive-accent) 6%, transparent);
+    box-shadow: none;
+}
+
+.callout[data-callout="kommentar"] > .callout-title {
+    gap: var(--size-2-2);
+    padding: 0;
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+    font-weight: var(--font-medium);
+    line-height: var(--line-height-tight);
+}
+
+.callout[data-callout="kommentar"] > .callout-title > .callout-icon {
+    align-self: center;
+    color: var(--text-muted);
+}
+
+.callout[data-callout="kommentar"] > .callout-title > .callout-icon .svg-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.callout[data-callout="kommentar"] > .callout-content {
+    margin-top: var(--size-2-1);
+    padding: 0;
+}
+
+.callout[data-callout="kommentar"] > .callout-content > p:first-child {
+    margin-top: 0;
+}
+
+.callout[data-callout="kommentar"] > .callout-content > p:last-child {
+    margin-bottom: 0;
+}
+
+.tk-modal-hint {
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+}
+
+.tk-author-buttons {
+    display: flex;
+    gap: var(--size-4-2);
+    margin-top: var(--size-4-3);
+}

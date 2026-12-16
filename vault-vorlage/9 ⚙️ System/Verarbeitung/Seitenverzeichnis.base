@@ -1,0 +1,143 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("8 📂 Archiv")'
+    - or:
+        - file.inFolder("4 🛠️ Arbeitsraum")
+        - file.inFolder("3 📖 Wiki")
+        - file.inFolder("5 📤 KI-Outputs")
+formulas:
+  kategorie: 'if(file.inFolder("5 📤 KI-Outputs"), file.path.split("/")[1], if(file.inFolder("4 🛠️ Arbeitsraum"), "Arbeitsraum" + if(file.path.split("/").length > 3, " · " + file.path.split("/")[1] + " / " + file.path.split("/")[2], if(file.path.split("/").length > 2, " · " + file.path.split("/")[1], "")), if(file.inFolder("3 📖 Wiki"), "Wiki" + if(file.path.split("/").length > 2, " · " + file.path.split("/")[1], ""), file.path.split("/")[1] + if(file.path.split("/").length > 3, " · " + file.path.split("/")[2], ""))))'
+properties:
+  file.name:
+    displayName: Seite
+  note.summary:
+    displayName: Worum es geht
+  note.aliases:
+    displayName: Aliase
+  note.created:
+    displayName: Angelegt
+  formula.kategorie:
+    displayName: Kategorie
+  note.type:
+    displayName: Typ
+  note.seitenstatus:
+    displayName: Seitenstatus
+views:
+  - type: table
+    name: Teamwissen (Tageslauf)
+    filters:
+      and:
+        - or:
+            - file.inFolder("4 🛠️ Arbeitsraum")
+            - file.inFolder("3 📖 Wiki")
+    groupBy:
+      property: formula.kategorie
+      direction: ASC
+    order:
+      - file.name
+      - aliases
+      - summary
+      - seitenstatus
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Kandidaten
+    filters:
+      and:
+        - file.inFolder("4 🛠️ Arbeitsraum")
+        - seitenstatus == "kandidat"
+    order:
+      - file.name
+      - aliases
+      - summary
+      - created
+    sort:
+      - property: created
+        direction: ASC
+  - type: table
+    name: Ohne Pflichtmetadaten im Teamwissen
+    filters:
+      and:
+        - or:
+            - file.inFolder("4 🛠️ Arbeitsraum")
+            - file.inFolder("3 📖 Wiki")
+        - '!file.path.endsWith(" (Inhalt).md")'
+        - or:
+            - '!file.hasProperty("summary")'
+            - summary.isEmpty()
+            - '!file.hasProperty("aliases")'
+    order:
+      - file.name
+      - aliases
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Offene Vorschläge im Teamwissen
+    filters:
+      and:
+        - or:
+            - file.inFolder("4 🛠️ Arbeitsraum")
+            - file.inFolder("3 📖 Wiki")
+        - seitenstatus == "vorschlag"
+    order:
+      - file.name
+      - formula.kategorie
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Ohne summary im Teamwissen
+    filters:
+      and:
+        - or:
+            - file.inFolder("4 🛠️ Arbeitsraum")
+            - file.inFolder("3 📖 Wiki")
+        - or:
+            - '!file.hasProperty("summary")'
+            - summary.isEmpty()
+    order:
+      - file.name
+      - formula.kategorie
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Nach Kategorie
+    groupBy:
+      property: formula.kategorie
+      direction: ASC
+    order:
+      - file.name
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Offene Vorschläge
+    filters:
+      and:
+        - seitenstatus == "vorschlag"
+    order:
+      - file.name
+      - formula.kategorie
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Ohne summary
+    filters:
+      or:
+        - '!file.hasProperty("summary")'
+        - summary.isEmpty()
+    order:
+      - file.name
+      - formula.kategorie
+    sort:
+      - property: file.name
+        direction: ASC

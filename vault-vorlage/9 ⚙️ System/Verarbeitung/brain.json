@@ -1,0 +1,22 @@
+{
+  "name": "PKM",
+  "modus": "solo",
+  "autoren": [],
+  "zettelkasten": false,
+  "geteilt": false,
+  "backup_nur_notizen": true,
+  "geschuetzte_typen": [
+    "journal"
+  ],
+  "geschuetzte_ordner": [
+    "4 🛠️ Arbeitsraum/🌍 Areas/🔒 Privat"
+  ],
+  "geschuetzte_abschnitte": [
+    "## 📔 Journal",
+    "## Journal"
+  ],
+  "on_demand_ordner": [
+    "4 🛠️ Arbeitsraum/📊 Präsentationen",
+    "4 🛠️ Arbeitsraum/📚 Material"
+  ]
+}

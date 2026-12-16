@@ -1,0 +1,185 @@
+/* KI-Vorschläge: proposals in the editor, in Obsidian's own colours for light and dark mode. */
+.kiv-add {
+    background-color: color-mix(in srgb, var(--color-green) 22%, transparent);
+    border-radius: var(--radius-s);
+}
+
+.kiv-del {
+    background-color: color-mix(in srgb, var(--color-red) 16%, transparent);
+    text-decoration: line-through;
+    text-decoration-color: var(--color-red);
+    color: var(--text-muted);
+    border-radius: var(--radius-s);
+}
+
+/* `{~~alt~>neu~~}` is also Markdown strikethrough (`~~`): Obsidian's line-through must not cross out the new text. */
+.cm-strikethrough:has(.kiv-add, .kiv-del),
+.kiv-add .cm-strikethrough,
+.kiv-add.cm-strikethrough {
+    text-decoration: none;
+}
+
+/* Reason and source of a proposal. */
+.kiv-note {
+    color: var(--text-faint);
+    font-size: var(--font-smaller);
+    font-style: italic;
+}
+
+/* Space between a proposal and its reason while the braces are hidden. */
+.kiv-gap {
+    display: inline-block;
+    width: 0.5em;
+}
+
+/* Braces, shown only while the cursor is inside the proposal or in source mode. */
+.kiv-syntax {
+    color: var(--text-faint);
+    font-size: var(--font-smallest);
+}
+
+.kiv-actions {
+    display: inline-flex;
+    gap: var(--size-2-1);
+    margin-left: var(--size-2-2);
+    vertical-align: middle;
+}
+
+.kiv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    min-width: 24px;
+    padding: 0 var(--size-2-1);
+    border-radius: var(--radius-s);
+    background-color: var(--background-modifier-hover);
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.kiv-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.kiv-accept {
+    color: var(--color-green);
+}
+
+.kiv-reject {
+    color: var(--color-red);
+}
+
+/* Touch: larger targets on phones and tablets. */
+.is-mobile .kiv-button {
+    height: 32px;
+    min-width: 40px;
+}
+
+.is-mobile .kiv-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Header button with the number of open proposals. */
+.kiv-action[data-count]::after {
+    content: attr(data-count);
+    margin-left: var(--size-2-1);
+    font-size: var(--font-smallest);
+}
+
+/* Banner on a page that the AI proposed as a whole. */
+.kiv-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--size-4-2);
+    padding: var(--size-4-2) var(--size-4-4);
+    background-color: color-mix(in srgb, var(--color-purple) 12%, var(--background-primary));
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.kiv-banner-text {
+    flex: 1 1 12em;
+}
+
+/* Overview in the side panel. */
+.kiv-overview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-4-2);
+    margin-bottom: var(--size-4-2);
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+}
+
+.kiv-overview-reload {
+    box-shadow: none;
+}
+
+.kiv-overview-scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-2-2) var(--size-4-2);
+    margin-bottom: var(--size-4-3);
+    color: var(--text-faint);
+    font-size: var(--font-smallest);
+}
+
+.kiv-overview-section {
+    margin: var(--size-4-3) 0 var(--size-2-2);
+    color: var(--text-muted);
+    font-size: var(--font-ui-smaller);
+    font-weight: var(--font-semibold);
+}
+
+.kiv-overview-empty {
+    color: var(--text-faint);
+}
+
+.kiv-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-2-2);
+}
+
+.kiv-overview-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-4-2);
+    width: 100%;
+    height: auto;
+    min-height: 40px;
+    padding: var(--size-4-1) var(--size-4-2);
+    text-align: left;
+    white-space: normal;
+}
+
+.kiv-overview-name {
+    font-weight: var(--font-semibold);
+}
+
+.kiv-overview-folder {
+    color: var(--text-faint);
+    font-size: var(--font-smallest);
+}
+
+.kiv-overview-badges {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--size-2-1);
+}
+
+.kiv-badge {
+    padding: 0 var(--size-4-1);
+    border-radius: var(--radius-l);
+    background-color: var(--background-modifier-hover);
+    font-size: var(--font-smallest);
+}
+
+.kiv-badge-page {
+    background-color: color-mix(in srgb, var(--color-purple) 20%, transparent);
+}

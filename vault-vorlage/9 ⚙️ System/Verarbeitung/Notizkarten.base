@@ -1,0 +1,114 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("8 📂 Archiv")'
+    - '!file.inFolder("9 ⚙️ System")'
+    - '!file.inFolder("7 🗃️ Zettelkasten")'
+    - '!file.inFolder("6 🤝 Geteilte Ergebnisse")'
+    - file.name != "AGENTS"
+formulas:
+  bereich: file.path.split("/")[0]
+  tag: if(date, date, created)
+properties:
+  file.name:
+    displayName: Notiz
+  note.summary:
+    displayName: Worum es geht
+  note.people:
+    displayName: Personen
+  note.topics:
+    displayName: Sachen und Themen
+  note.type:
+    displayName: Typ
+  note.verarbeitet_hash:
+    displayName: Verarbeitet-Hash
+  formula.bereich:
+    displayName: Bereich
+  formula.tag:
+    displayName: Datum
+views:
+  - type: table
+    name: Alle
+    filters:
+      and:
+        - summary
+    order:
+      - file.name
+      - summary
+      - people
+      - topics
+      - formula.bereich
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Letzte 3 Monate
+    filters:
+      and:
+        - summary
+        - or:
+            - file.inFolder("1 📥 Eingang")
+            - file.inFolder("2 🔄 Importe")
+        - date(formula.tag) >= today() - "3M"
+    order:
+      - file.name
+      - summary
+      - people
+      - topics
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Ohne summary
+    filters:
+      or:
+        - '!file.hasProperty("summary")'
+        - summary.isEmpty()
+    groupBy:
+      property: formula.bereich
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - file.folder
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Nach Bereich
+    filters:
+      and:
+        - summary
+    groupBy:
+      property: formula.bereich
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - people
+      - topics
+      - type
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Unverarbeitet (Eingang & Importe)
+    filters:
+      and:
+        - or:
+            - file.inFolder("1 📥 Eingang")
+            - file.inFolder("2 🔄 Importe")
+        - or:
+            - '!file.hasProperty("verarbeitet_hash")'
+            - verarbeitet_hash.isEmpty()
+    groupBy:
+      property: formula.bereich
+      direction: ASC
+    order:
+      - file.name
+      - author
+      - created
+      - summary
+    sort:
+      - property: file.name
+        direction: DESC

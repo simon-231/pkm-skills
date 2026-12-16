@@ -1,0 +1,9 @@
+{
+  "id": "team-kommentar",
+  "name": "Team-Kommentar",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.2",
+  "description": "Fügt einen kompakten, KI-geschützten Kommentar als Callout mit Zeitstempel ein.",
+  "author": "PKM",
+  "isDesktopOnly": false
+}

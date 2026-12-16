@@ -1,0 +1,9 @@
+{
+  "id": "ki-vorschlaege",
+  "name": "KI-Vorschläge",
+  "version": "0.2.1",
+  "minAppVersion": "1.5.0",
+  "description": "Änderungsvorschläge der KI (CriticMarkup) in der Notiz sehen und mit einem Klick annehmen oder ablehnen.",
+  "author": "PKM",
+  "isDesktopOnly": false
+}

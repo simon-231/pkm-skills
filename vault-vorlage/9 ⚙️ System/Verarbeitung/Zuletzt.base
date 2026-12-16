@@ -1,0 +1,49 @@
+filters:
+  and:
+    - '!file.inFolder("8 📂 Archiv")'
+    - or:
+        - file.inFolder("4 🛠️ Arbeitsraum")
+        - file.inFolder("3 📖 Wiki")
+        - file.inFolder("5 📤 KI-Outputs/💡 KI-Insights")
+        - file.inFolder("5 📤 KI-Outputs/📰 Berichte")
+views:
+  - type: table
+    name: Letzte Läufe
+    filters:
+      and:
+        - type == "changelog"
+    order:
+      - file.name
+      - date
+      - zeitraum
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    limit: 5
+  - type: table
+    name: Neu angelegt
+    filters:
+      and:
+        - file.ext == "md"
+    order:
+      - file.name
+      - file.folder
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    limit: 20
+  - type: table
+    name: Zuletzt geändert
+    filters:
+      and:
+        - file.ext == "md"
+    order:
+      - file.name
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 20

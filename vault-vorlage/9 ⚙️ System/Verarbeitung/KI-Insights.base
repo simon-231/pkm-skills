@@ -1,0 +1,73 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("5 📤 KI-Outputs/💡 KI-Insights")
+properties:
+  file.name:
+    displayName: Insight
+  note.summary:
+    displayName: Kernaussage
+  note.interesse:
+    displayName: Interesse
+  note.seitenstatus:
+    displayName: Status
+  note.type:
+    displayName: Art
+  note.staerke:
+    displayName: Stärke
+views:
+  - type: table
+    name: Zur Bestätigung
+    filters:
+      and:
+        - seitenstatus == "vermutung"
+    groupBy:
+      property: interesse
+      direction: ASC
+    order:
+      - file.name
+      - staerke
+      - summary
+      - file.mtime
+    sort:
+      - property: staerke
+        direction: DESC
+      - property: file.mtime
+        direction: DESC
+  - type: cards
+    name: Überblick
+    groupBy:
+      property: interesse
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - staerke
+      - seitenstatus
+    sort:
+      - property: staerke
+        direction: DESC
+  - type: table
+    name: Nach Interesse
+    groupBy:
+      property: interesse
+      direction: ASC
+    order:
+      - file.name
+      - seitenstatus
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Nach Status
+    groupBy:
+      property: seitenstatus
+      direction: ASC
+    order:
+      - file.name
+      - interesse
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC

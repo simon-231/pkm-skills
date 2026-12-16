@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "vorhaben"
+    - list(vorhaben).map(value.asFile().path).contains(this.file.path)
+properties:
+  file.name:
+    displayName: Vorhaben
+  note.summary:
+    displayName: Worum es geht
+  note.vorhabensart:
+    displayName: Art
+  note.vorhabensstand:
+    displayName: Stand
+views:
+  - type: table
+    name: Teile
+    order:
+      - file.name
+      - summary
+      - vorhabensart
+      - vorhabensstand
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,0 +1,51 @@
+filters:
+  and:
+    - file.inFolder("4 🛠️ Arbeitsraum")
+    - type == "vorhaben"
+    - '!file.inFolder("8 📂 Archiv")'
+properties:
+  file.name:
+    displayName: Vorhaben
+  note.summary:
+    displayName: Worum es geht
+  note.vorhabensart:
+    displayName: Art
+  note.vorhabensstand:
+    displayName: Stand
+views:
+  - type: table
+    name: Laufend
+    filters:
+      and:
+        - vorhabensstand == "laufend"
+    order:
+      - file.name
+      - summary
+      - vorhabensart
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Geplant
+    filters:
+      and:
+        - vorhabensstand == "geplant"
+    order:
+      - file.name
+      - summary
+      - vorhabensart
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Alle nach Stand
+    groupBy:
+      property: vorhabensstand
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - vorhabensart
+    sort:
+      - property: file.name
+        direction: ASC

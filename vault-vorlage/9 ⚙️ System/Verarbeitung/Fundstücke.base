@@ -1,0 +1,35 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.hasTag("fundstueck")
+    - '!file.inFolder("8 📂 Archiv")'
+    - '!file.inFolder("9 ⚙️ System")'
+formulas:
+  quelle: if(source, link(source, "Öffnen"), "")
+properties:
+  file.name:
+    displayName: Fundstück
+  note.created:
+    displayName: Erfasst
+  note.summary:
+    displayName: Kurzbeschreibung
+  note.interesse:
+    displayName: Mein Interesse
+  formula.quelle:
+    displayName: Quelle
+views:
+  - type: table
+    name: Alle Fundstücke
+    order:
+      - file.name
+      - created
+      - summary
+      - interesse
+      - formula.quelle
+    sort:
+      - property: created
+        direction: DESC
+    columnSize:
+      file.name: 220
+      note.summary: 300
+      note.interesse: 420

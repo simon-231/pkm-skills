@@ -1,0 +1,47 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "idee"
+    - '!file.inFolder("8 📂 Archiv")'
+    - file.inFolder("3 📖 Wiki/🌱 Ideen")
+formulas:
+  gehoert_zu: 'if(vorhaben, vorhaben, "ohne Vorhaben")'
+  stand: 'if(seitenstatus, seitenstatus, "offen")'
+properties:
+  file.name:
+    displayName: Idee
+  note.summary:
+    displayName: Worum es geht
+  formula.gehoert_zu:
+    displayName: Gehört zu
+  formula.stand:
+    displayName: Stand
+views:
+  - type: table
+    name: Offen
+    filters:
+      and:
+        - seitenstatus != "umgesetzt"
+        - seitenstatus != "verworfen"
+    groupBy:
+      property: formula.gehoert_zu
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - formula.stand
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Alle nach Stand
+    groupBy:
+      property: formula.stand
+      direction: ASC
+    order:
+      - file.name
+      - summary
+      - formula.gehoert_zu
+    sort:
+      - property: file.name
+        direction: ASC

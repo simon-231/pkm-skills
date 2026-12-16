@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+.vault-path
+.import-sources
+.venv/
+tmp/
+__pycache__/
+*.pyc

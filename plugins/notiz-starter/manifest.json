@@ -1,0 +1,9 @@
+{
+  "id": "notiz-starter",
+  "name": "Notiz-Starter",
+  "version": "0.3.1",
+  "minAppVersion": "1.7.2",
+  "description": "Konfigurierbare Notiz-Buttons, die Vorlagen direkt über Templater erstellen.",
+  "author": "PKM",
+  "isDesktopOnly": false
+}

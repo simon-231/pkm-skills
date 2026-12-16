@@ -1,0 +1,6 @@
+markitdown[docx,outlook,pptx,xlsx]==0.1.9
+soupsieve==4.1.3
+pypdfium2==5.15.2
+pillow==13.0.0
+
+

@@ -1,0 +1,45 @@
+.nnb-intro {
+    color: var(--text-muted);
+}
+
+.nnb-button-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.nnb-button-list .setting-item {
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--radius-m);
+    padding: 10px 12px;
+}
+
+.nnb-button-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nnb-button-icon {
+    display: inline-flex;
+    color: var(--text-muted);
+}
+
+.nnb-advanced {
+    margin-top: 20px;
+}
+
+.nnb-advanced summary {
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.nnb-error:not(:empty) {
+    color: var(--text-error);
+    margin-top: 8px;
+}
+
+.nnb-editor .setting-item-control input[type="text"] {
+    max-width: 100%;
+}

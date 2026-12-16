@@ -1,0 +1,32 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.hasLink(this.file)
+    - '!file.inFolder("8 📂 Archiv")'
+    - or:
+        - file.inFolder("4 🛠️ Arbeitsraum")
+        - file.inFolder("3 📖 Wiki")
+    - or:
+        - type == "wiki"
+        - type == "idee"
+formulas:
+  kategorie: 'if(type == "idee", "Ideen", if(file.inFolder("3 📖 Wiki"), "Wiki · " + file.path.split("/")[1], if(file.inFolder("4 🛠️ Arbeitsraum"), "Arbeitsraum", file.path.split("/")[1] + if(file.path.split("/").length > 3, " · " + file.path.split("/")[2], ""))))'
+properties:
+  file.name:
+    displayName: Seite
+  note.summary:
+    displayName: Worum es geht
+  formula.kategorie:
+    displayName: Kategorie
+views:
+  - type: table
+    name: Was wir dazu wissen
+    groupBy:
+      property: formula.kategorie
+      direction: ASC
+    order:
+      - file.name
+      - summary
+    sort:
+      - property: file.name
+        direction: ASC
