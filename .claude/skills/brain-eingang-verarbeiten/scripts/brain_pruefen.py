@@ -16,7 +16,7 @@ from brain_grundlagen import (
     anzahl_vorschlaege, auf_platte, datei_sha256, im_filter, ist_archivpfad, ist_frisch_geaendert,
     ist_geheime_datei, ist_seite, lies, links, links_mit_anker, nfc, ohne_code, versteckt, zone,
 )
-from brain_konfig import ist_geschuetzter_ordner, ist_geschuetzter_typ
+from brain_konfig import ist_geschuetzter_ordner, ist_geschuetzter_typ, wiki_als_vorschlag
 from brain_seiten import (
     Bestand, dateien_in_bereichen, fehlende_pflichtmetadaten, feld, feld_roh, ist_externe_quelle,
     koerper, seitenstatus, seitenverzeichnis_abfragen, typ,
@@ -382,9 +382,11 @@ def form_hinweise(vault, seiten, melde, ziele):
         if roh:
             melde("hinweis", "belegform", rel,
                   f"{len(roh)} neue(r) Quellenlink(s) mit Pfad/Anker ohne Kurz-Alias (z. B. [[Quelle|↗]]), etwa {roh[0]}")
+    wiki_vorschlag = wiki_als_vorschlag(vault)
     for rel, text in sorted(seiten.items()):
         status = seitenstatus(text)
-        if rel.startswith(WIKI_ORDNER) and status and status not in {"bestätigt", "verworfen", "umgesetzt"}:
+        erlaubt = {"bestätigt", "verworfen", "umgesetzt"} | ({VORSCHLAG_STATUS} if wiki_vorschlag else set())
+        if rel.startswith(WIKI_ORDNER) and status and status not in erlaubt:
             melde("fehler", "wiki_seitenstatus", rel,
                   f"Wiki-Seite trägt seitenstatus: {status} – im Wiki direkt ohne seitenstatus führen")
         if rel.startswith(WIKI_ORDNER) and typ(text) != "synthese" and rel in neue_pfade and not hat_ersten_satz(text):

@@ -17,7 +17,7 @@ from brain_grundlagen import (
     ablehnen, annehmen, atomar_schreiben, auf_platte, datei_sha256, im_filter, ist_frisch_geaendert,
     ist_geheime_datei, jetzt, lies, links, links_mit_anker, nfc, versteckt,
 )
-from brain_konfig import ist_geschuetzter_ordner, ist_geschuetzter_typ
+from brain_konfig import ist_geschuetzter_ordner, ist_geschuetzter_typ, wiki_als_vorschlag
 from brain_seiten import dateien_in_bereichen, feld_roh, koerper, quellen_hash, typ, verarbeitet_hash_lesen
 
 BEGLEITNOTIZ_ENDUNG = " (Inhalt).md"
@@ -378,17 +378,22 @@ def _zeile_links_umschreiben(zeile, von_seite, paare, ziele, *, als_vorschlag=Fa
     return re.sub(r"\x00SKIP(\d+)\x00", lambda m: geschuetzte_teile[int(m.group(1))], aktuell)
 
 
-def schreibe_verschobene_links_um(text, von_seite, paare, ziele):
+def vorschlags_bereiche(vault):
+    """Ordner, in denen bestehender Text nur als CriticMarkup geändert wird (Wiki nur mit `wiki_modus: vorschlag`)."""
+    return (ARBEITSRAUM_ORDNER, WIKI_ORDNER) if wiki_als_vorschlag(vault) else (ARBEITSRAUM_ORDNER,)
+
+
+def schreibe_verschobene_links_um(text, von_seite, paare, ziele, vault=None):
     """Aktualisiert Links auf verschobene Quellen zonenkonform:
     - `3 📖 Wiki/` & Begleitnotizen `… (Inhalt).md` (`original` im YAML): direkt
     - `4 🛠️ Arbeitsraum/`: als CriticMarkup-Vorschlag `{~~alt~>neu~~}{>>Quelle verschoben: [[neu]]<<}`
-      (unbestätigte KI-Entwürfe mit `seitenstatus: vorschlag` direkt)."""
+      (unbestätigte KI-Entwürfe mit `seitenstatus: vorschlag` direkt); mit `wiki_modus: vorschlag` ebenso im Wiki."""
     from brain_grundlagen import VORSCHLAG_STATUS, ZAUN, ZAUN_ENDE
     from brain_seiten import FRONTMATTER, seitenstatus
 
     ist_begleit = von_seite.endswith(BEGLEITNOTIZ_ENDUNG)
     als_vorschlag = (
-        von_seite.startswith(ARBEITSRAUM_ORDNER)
+        von_seite.startswith(vorschlags_bereiche(vault))
         and not ist_begleit
         and seitenstatus(text) != VORSCHLAG_STATUS
     )
@@ -512,11 +517,11 @@ def plane_quellen_nachziehen(vault, inklusive_insights=False):
         if pfad is None or not seite.lower().endswith(".md"):
             continue
         alt_text = lies(pfad)
-        neu_text = schreibe_verschobene_links_um(alt_text, seite, paare, ziel_aufloeser)
+        neu_text = schreibe_verschobene_links_um(alt_text, seite, paare, ziel_aufloeser, vault)
         if neu_text != alt_text:
             modus = (
                 "vorschlag"
-                if seite.startswith(ARBEITSRAUM_ORDNER) and not seite.endswith(BEGLEITNOTIZ_ENDUNG)
+                if seite.startswith(vorschlags_bereiche(vault)) and not seite.endswith(BEGLEITNOTIZ_ENDUNG)
                 else "direkt"
             )
             updates.append({"seite": seite, "modus": modus, "neu_text": neu_text})

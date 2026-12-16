@@ -371,7 +371,7 @@ def pruefe_schreibinhalt(vault, rel, alt_text, neu_text, freigabe):
     if not freigabe and not rel.endswith(BEGLEITNOTIZ_ENDUNG):
         meldungen = teamwissen_verstoesse(alt_text, neu_text, vault, rel)
         if meldungen:
-            if rel.startswith(WIKI_ORDNER):
+            if rel.startswith(WIKI_ORDNER) and not wiki_als_vorschlag(vault):
                 hinweis_zeile = (
                     "\nIm 3 📖 Wiki direkt mit Quellenbeleg (`[[Quelle|↗]]`) und ohne CriticMarkup schreiben "
                     "(Unsicherheiten erkennbar im Satz formulieren, Unbelegtes unter „Für euch“ nennen; "
@@ -381,7 +381,7 @@ def pruefe_schreibinhalt(vault, rel, alt_text, neu_text, freigabe):
                 kopf = f"Schreibregel im Wiki verletzt: {rel}. Nichts geschrieben.\n- "
             else:
                 hinweis_zeile = (
-                    "\nFassung anpassen (Änderungen im Arbeitsraum als CriticMarkup-Vorschlag), Unklares im Bericht unter „Für euch“ nennen "
+                    "\nFassung anpassen (Änderungen an bestehendem Text als CriticMarkup-Vorschlag), Unklares im Bericht unter „Für euch“ nennen "
                     "oder nach ausdrücklicher Bestätigung durch den Nutzer direkt mit --freigabe \"<Grund>\" schreiben."
                 )
                 kopf = f"Nur als Vorschlag: {rel}. Nichts geschrieben.\n- "
@@ -520,6 +520,8 @@ def befehl_erledigt(vault, angaben):
 
 def befehl_check(vault, angabe, als_json, inklusive_insights=False):
     rel = vault_pfad(vault, angabe)
+    if ist_gesperrter_pfad(vault, rel):
+        raise Abbruch(f"Geschützter Pfad (Archiv oder brain.json): {rel}. Wird nicht gelesen.", 2)
     if rel.startswith(INSIGHTS_ORDNER) and not inklusive_insights:
         raise Abbruch(f"KI-Insight außerhalb des Standardumfangs: {rel}. "
                       "Nur im passenden Lauf mit --inklusive-insights prüfen.")

@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Lies `AGENTS.md` und `PKM/9 ⚙️ System/Erkenntnisinteressen.md`. Formate: Vorlagen `Insight`, `Spannungsfeld`, `Synthese`, `Karte`, `Wochenbericht`, `Monatsbericht` in `PKM/9 ⚙️ System/Templates/`.
 
-**Grenzen:** schreibt in `5 📤 KI-Outputs/` (💡 KI-Insights und 📰 Berichte). Wiki und Eingang werden gelesen; geschützte Typen (`type: journal`) und `geschuetzte_ordner` bleiben ausgeschlossen. Alles darüber hinaus nur nach Rückfrage und ausdrücklicher Bestätigung (`AGENTS.md`, Regel 2). Nur auf ausdrücklichen Auftrag. Ohne genannten Modus: „Woche“.
+**Grenzen:** schreibt in `5 📤 KI-Outputs/` (💡 KI-Insights und 📰 Berichte). Wiki und Eingang werden gelesen; geschützte Typen (`type: journal`), `geschuetzte_ordner` und Namen mit einem `geschuetzte_marker` bleiben ausgeschlossen. Alles darüber hinaus nur nach Rückfrage und ausdrücklicher Bestätigung (`AGENTS.md`, Regel 2). Nur auf ausdrücklichen Auftrag. Ohne genannten Modus: „Woche“.
 
 ## Ablauf „Woche“
 

@@ -30,7 +30,8 @@ def dateien_im_vault(vault):
 
 
 def dateien_in_bereichen(vault, bereiche):
-    """Dateien nur in den genannten Bereichen; versteckte und verlinkte Pfade nicht betreten."""
+    """Dateien nur in den genannten Bereichen; versteckte und verlinkte Pfade nicht betreten,
+    geschützte Ordner und Namen mit einem `geschuetzte_marker` (brain.json) auslassen."""
     ergebnis = {}
 
     def fehler(ursache):
@@ -53,7 +54,10 @@ def dateien_in_bereichen(vault, bereiche):
                 voll = Path(wurzel) / name
                 if name.startswith(".") or voll.is_symlink():
                     continue
-                ergebnis[nfc(os.path.relpath(voll, vault).replace(os.sep, "/"))] = voll
+                rel = nfc(os.path.relpath(voll, vault).replace(os.sep, "/"))
+                if ist_geschuetzter_ordner(vault, rel):
+                    continue
+                ergebnis[rel] = voll
     return ergebnis
 
 

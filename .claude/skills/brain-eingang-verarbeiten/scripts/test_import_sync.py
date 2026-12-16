@@ -83,6 +83,17 @@ class ImportSyncTests(unittest.TestCase):
         self.assertIn("Status blau.", updated)
         self.assertEqual([e["pfad"] for e in verarbeitung.scan(self.vault)["importe"]["geaendert"]], [rel_target])
 
+    def test_brain_json_marker_werden_nicht_importiert(self):
+        import json as _json
+        konfig = self.vault / "9 ⚙️ System/Verarbeitung/brain.json"
+        konfig.parent.mkdir(parents=True, exist_ok=True)
+        konfig.write_text(_json.dumps({"geschuetzte_marker": ["🔒"]}), encoding="utf-8")
+        self.write_source(self.source / "Gehalt 🔒.pdf", b"privat")
+        self.write_source(self.source / "🔒 Privat" / "Brief.pdf", b"privat")
+        code, out, err = self.run_sync(apply=True)
+        self.assertNotIn("🔒", out + err)
+        self.assertEqual([p for p in (self.vault / "2 🔄 Importe").rglob("*") if "🔒" in p.name], [])
+
     def test_ausschluesse_geschuetzte_ordner_und_ueberschreibschutz(self):
         # Pfad-Ausbruch über import_name wird verweigert
         with self.assertRaises(import_sync.ImportErrorMessage):

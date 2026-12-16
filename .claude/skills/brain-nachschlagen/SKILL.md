@@ -10,7 +10,7 @@ disable-model-invocation: false
 
 Beachte `AGENTS.md` im Vault (lokaler Vault-Pfad steht in `.vault-path` im Repo-Root bzw. `PKM_VAULT`, sonst `PKM`; `verarbeitung.py` löst ihn automatisch auf).
 - **Read-only:** Dieser Skill speichert, verarbeitet und organisiert **nichts**.
-- **Gelesen werden** `4 🛠️ Arbeitsraum` (aktuelle Arbeitsstände und Pitches), `3 📖 Wiki` (belegtes Nachschlagewissen inkl. `🎯 Unsere Themen`/`🎯 Meine Themen`, `💎 Fundstücke` und `🌱 Ideen`), `6 🤝 Geteilte Ergebnisse` (extern geteilte Stände), `1 📥 Eingang`, `2 🔄 Importe`, `5 📤 KI-Outputs` sowie `9 ⚙️ System` (Bases, Vorlagen, Systemdoku; Lesezugriff frei, Schreibzugriff gesperrt) – `7 🗃️ Zettelkasten`, `8 📂 Archiv` sowie in `9 ⚙️ System/Verarbeitung/brain.json` konfigurierte `geschuetzte_ordner` und `geschuetzte_typen` (insb. `type: journal`) sind komplett ausgeschlossen (`verarbeitung.py` blendet sie automatisch aus; Zugriff nur auf ausdrücklichen Auftrag nach Bestätigung).
+- **Gelesen werden** `4 🛠️ Arbeitsraum` (aktuelle Arbeitsstände und Pitches), `3 📖 Wiki` (belegtes Nachschlagewissen inkl. `🎯 Unsere Themen`/`🎯 Meine Themen`, `💎 Fundstücke` und `🌱 Ideen`), `6 🤝 Geteilte Ergebnisse` (extern geteilte Stände), `1 📥 Eingang`, `2 🔄 Importe`, `5 📤 KI-Outputs` sowie `9 ⚙️ System` (Bases, Vorlagen, Systemdoku; Lesezugriff frei, Schreibzugriff gesperrt) – `7 🗃️ Zettelkasten`, `8 📂 Archiv` sowie in `9 ⚙️ System/Verarbeitung/brain.json` konfigurierte `geschuetzte_ordner`, Namen mit einem `geschuetzte_marker` (z. B. `🔒`) und `geschuetzte_typen` (insb. `type: journal`) sind komplett ausgeschlossen (`verarbeitung.py` blendet sie automatisch aus; Zugriff nur auf ausdrücklichen Auftrag nach Bestätigung).
 - **Dateilisten** über `python3 ".claude/skills/brain-eingang-verarbeiten/scripts/verarbeitung.py" dateien "<Ordner>"`; nach Bestätigung `dateien "<Ordner>" --freigabe "<Grund>"`.
 
 ## 1. Suchen – drei Wege, in dieser Reihenfolge
@@ -21,7 +21,7 @@ Beachte `AGENTS.md` im Vault (lokaler Vault-Pfad steht in `.vault-path` im Repo-
    ```
    *(Liefert Arbeitsraum, Wiki inkl. Unsere Themen & Ideen, Berichte/KI-Outputs, Geteilte Ergebnisse, Eingang neueste zuerst und Importe – rein lesend in Millisekunden.)*
 2. **Dateisystem (z. B. mit Anhängen oder Zeitraum):** `python3 ".claude/skills/brain-eingang-verarbeiten/scripts/verarbeitung.py" dateien "<Ordner>" --alle`.
-3. **Volltext, bei Bedarf:** `rg -i` mit dem Begriff, ähnlichen Begriffen und Synonymen auf den erlaubten Ordnern (nie `7 🗃️ Zettelkasten` oder `8 📂 Archiv`).
+3. **Volltext, bei Bedarf:** `rg -i` mit dem Begriff, ähnlichen Begriffen und Synonymen auf den erlaubten Ordnern (nie `7 🗃️ Zettelkasten` oder `8 📂 Archiv`); jedes Zeichen aus `geschuetzte_marker` als Ausschluss mitgeben, z. B. `rg -i -g '!*🔒*' …`.
 
 Bei Fragen mit Zeitbezug („zuletzt“, „diese Woche“) zuerst den neuesten Bericht in `5 📤 KI-Outputs/📰 Berichte/` lesen.
 

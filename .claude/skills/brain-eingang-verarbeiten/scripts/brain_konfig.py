@@ -23,7 +23,13 @@ STANDARD_KONFIG = {
     "geschuetzte_ordner": [],
     "geschuetzte_abschnitte": [],
     "on_demand_ordner": [],
+    # Zeichen, die einen Datei- oder Ordnernamen privat machen (z. B. "🔒"): wie geschuetzte_ordner behandelt.
+    "geschuetzte_marker": [],
+    # "direkt": KI schreibt im Wiki direkt mit Beleg (Standard); "vorschlag": Wiki wie Arbeitsraum –
+    # bestehender Text nur als CriticMarkup-Vorschlag, neue Seiten mit `seitenstatus: vorschlag`.
+    "wiki_modus": "direkt",
 }
+WIKI_MODI = ("direkt", "vorschlag")
 
 _CACHE = {}
 
@@ -71,6 +77,9 @@ def lade_brain_konfig(vault):
     modus = str(roh.get("modus", STANDARD_KONFIG["modus"])).strip().lower()
     if modus not in ("team", "solo"):
         raise Abbruch(f"{KONFIG_DATEI}: ungültiger modus {modus!r} (erlaubt: 'team' oder 'solo').")
+    wiki_modus = str(roh.get("wiki_modus", STANDARD_KONFIG["wiki_modus"])).strip().lower()
+    if wiki_modus not in WIKI_MODI:
+        raise Abbruch(f"{KONFIG_DATEI}: ungültiger wiki_modus {wiki_modus!r} (erlaubt: 'direkt' oder 'vorschlag').")
     autoren = _norm_liste(roh.get("autoren")) if "autoren" in roh else (
         [] if modus == "solo" else list(STANDARD_AUTOREN)
     )
@@ -85,6 +94,8 @@ def lade_brain_konfig(vault):
         "geschuetzte_abschnitte": _norm_liste(roh.get("geschuetzte_abschnitte", [])),
         "on_demand_ordner": _norm_liste(roh.get("on_demand_ordner", []), mit_slash=True),
         "backup_nur_notizen": bool(roh.get("backup_nur_notizen", False)),
+        "geschuetzte_marker": _norm_liste(roh.get("geschuetzte_marker", [])),
+        "wiki_modus": wiki_modus,
     }
     _CACHE[schluessel] = (stempel, konfig)
     return dict(konfig)
@@ -120,13 +131,22 @@ def aktive_index_bereiche(vault, inklusive_zettelkasten=True):
 
 
 def ist_geschuetzter_ordner(vault, rel):
-    """Wahr, wenn `rel` unter einem der in `brain.json` konfigurierten `geschuetzte_ordner` liegt."""
+    """Wahr, wenn `rel` unter einem der in `brain.json` konfigurierten `geschuetzte_ordner` liegt
+    oder ein Datei- oder Ordnername einen der `geschuetzte_marker` (z. B. „🔒“) enthält."""
     rel_nfc = nfc(rel).lstrip("/")
-    for praefix in lade_brain_konfig(vault)["geschuetzte_ordner"]:
+    konfig = lade_brain_konfig(vault)
+    if any(marker in rel_nfc for marker in konfig["geschuetzte_marker"]):
+        return True
+    for praefix in konfig["geschuetzte_ordner"]:
         ohne = praefix.rstrip("/")
         if rel_nfc == ohne or rel_nfc.startswith(praefix):
             return True
     return False
+
+
+def wiki_als_vorschlag(vault):
+    """Wahr, wenn `brain.json` das Wiki in den Vorschlagsmodus setzt (`wiki_modus: vorschlag`)."""
+    return vault is not None and lade_brain_konfig(vault)["wiki_modus"] == "vorschlag"
 
 
 def ist_gesperrter_pfad(vault, rel):
